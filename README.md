@@ -1,4 +1,4 @@
-<img src="src/main/resources/images/plugin-icon.png" alt="" width="96" height="96">
+![Snipe-IT for Jira Data Center: see and manage your assets without leaving the issue](docs/banner.png)
 
 # Snipe-IT for Jira Data Center
 
