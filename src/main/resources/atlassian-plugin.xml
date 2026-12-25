@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<atlassian-plugin key="${atlassian.plugin.key}" name="${project.name}" plugins-version="2">
+  <plugin-info>
+    <description>${project.description}</description>
+    <version>${project.version}</version>
+    <vendor name="Hesam Jaber" url="https://github.com/Hesam-deb/snipeit-jira-dc"/>
+    <param name="plugin-icon">images/plugin-icon.png</param>
+    <param name="plugin-logo">images/plugin-icon.png</param>
+    <param name="configure.url">/plugins/servlet/snipeit/admin</param>
+    <param name="atlassian-data-center-compatible">true</param>
+  </plugin-info>
+
+  <resource type="i18n" name="i18n" location="snipeit-jira"/>
+
+  <rest key="rest" path="/snipeit" version="1.0">
+    <package>io.github.snipeit.jira.rest</package>
+  </rest>
+
+  <servlet key="pages" class="io.github.snipeit.jira.web.PageServlet">
+    <url-pattern>/snipeit/admin</url-pattern>
+    <url-pattern>/snipeit/search</url-pattern>
+  </servlet>
+
+  <!-- Issue view -->
+  <web-panel key="issue-panel" location="atl.jira.view.issue.right.context" weight="900">
+    <label key="snipeit.panel.title"/>
+    <condition class="io.github.snipeit.jira.web.ProjectEnabledCondition"/>
+    <resource type="velocity" name="view" location="templates/issue-panel.vm"/>
+  </web-panel>
+
+  <!-- Navigation -->
+
+  <web-item key="project-search" section="jira.project.sidebar.plugins.navigation" weight="500">
+    <label key="snipeit.search"/>
+    <link linkId="snipeit-search-link">/plugins/servlet/snipeit/search?projectId=$project.id</link>
+    <condition class="io.github.snipeit.jira.web.ProjectEnabledCondition"/>
+  </web-item>
+
+  <web-section key="admin-section" location="admin_plugins_menu" weight="200">
+    <label key="snipeit.name"/>
+  </web-section>
+  <web-item key="admin-link" section="admin_plugins_menu/admin-section" weight="10">
+    <label key="snipeit.settings"/>
+    <link linkId="snipeit-admin-link">/plugins/servlet/snipeit/admin</link>
+    <condition class="com.atlassian.jira.plugin.webfragment.conditions.UserIsAdminCondition"/>
+  </web-item>
+
+  <!-- Browser code -->
+  <web-resource key="core">
+    <dependency>com.atlassian.plugins.atlassian-plugins-webresource-plugin:context-path</dependency>
+    <resource type="download" name="snipeit.css" location="css/snipeit.css"/>
+    <resource type="download" name="core.js" location="js/core.js"/>
+  </web-resource>
+  <web-resource key="asset-dialog">
+    <dependency>${atlassian.plugin.key}:core</dependency>
+    <resource type="download" name="asset-dialog.js" location="js/asset-dialog.js"/>
+  </web-resource>
+  <web-resource key="issue-panel-resources">
+    <dependency>${atlassian.plugin.key}:asset-dialog</dependency>
+    <resource type="download" name="issue-panel.js" location="js/issue-panel.js"/>
+    <context>jira.view.issue</context>
+    <context>jira.navigator.advanced</context>
+  </web-resource>
+  <web-resource key="form-picker">
+    <dependency>${atlassian.plugin.key}:core</dependency>
+    <resource type="download" name="form-picker.js" location="js/form-picker.js"/>
+    <context>atl.general</context>
+    <context>customerportal</context>
+  </web-resource>
+  <web-resource key="search-page">
+    <dependency>${atlassian.plugin.key}:asset-dialog</dependency>
+    <resource type="download" name="search-page.js" location="js/search-page.js"/>
+  </web-resource>
+  <web-resource key="admin-page">
+    <dependency>${atlassian.plugin.key}:core</dependency>
+    <resource type="download" name="admin-page.js" location="js/admin-page.js"/>
+  </web-resource>
+</atlassian-plugin>

@@ -1,0 +1,62 @@
+name: Verify plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  java:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build and test
+        run: mvn --batch-mode --no-transfer-progress verify
+      - name: Check plugin packaging
+        run: python3 tools/check-plugin-package.py target/snipeit-jira-dc-*.jar
+      - name: Save installable plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: snipeit-jira-dc
+          path: |
+            target/*.jar
+            target/*.obr
+          if-no-files-found: error
+      - name: Save Java test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-reports
+          path: target/surefire-reports/
+
+  browser:
+    # Keep the runner OS compatible with the pinned Playwright version.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix .tools/browser-tests playwright@1.55.0
+          .tools/browser-tests/node_modules/.bin/playwright install --with-deps chromium
+      - name: Check browser workflows
+        env:
+          NODE_PATH: .tools/browser-tests/node_modules
+        run: node tools/browser-test.cjs

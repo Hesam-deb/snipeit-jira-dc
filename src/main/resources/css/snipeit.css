@@ -1,0 +1,102 @@
+/* Atlassian design tokens follow Jira's theme; the fallbacks are for pages without them. */
+.snipeit-page { max-width: 1100px; padding: 20px; }
+.snipeit-page [hidden], .snipeit-panel [hidden], .snipeit-dialog [hidden], .snipeit-picker [hidden] { display: none !important; }
+.snipeit-back { margin: 0 0 12px; }
+
+.snipeit-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--ds-border, #dfe1e6); }
+.snipeit-tabs button {
+  margin-bottom: -2px; padding: 8px 10px; border: 0; border-bottom: 2px solid transparent; background: none;
+  color: var(--ds-text-subtle, #44546f); font: inherit; cursor: pointer;
+}
+.snipeit-tabs button:hover { color: var(--ds-text, #172b4d); }
+.snipeit-tabs button[aria-selected=true] { border-color: var(--ds-border-selected, #0c66e4); color: var(--ds-text-selected, #0c66e4); font-weight: 600; }
+.snipeit-tabpanel { padding-top: 12px; }
+.snipeit-dialog h2 { margin: 0; }
+.snipeit-card { max-width: 860px; }
+.snipeit-card fieldset { margin: 12px 0 0; padding: 0; border: 0; }
+.snipeit-card legend { padding: 0; font-weight: 600; }
+.snipeit-notice { max-width: 828px; margin: 0 0 16px; padding: 12px 16px; border-radius: 4px; background: var(--ds-background-information, #e9f2ff); }
+.snipeit-notice p { margin: 4px 0 8px; }
+.snipeit-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--ds-border, #dfe1e6); }
+.snipeit-group h3 { margin: 0 0 8px; }
+.snipeit-card .snipeit-field { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--ds-border, #dfe1e6); border-radius: 4px; }
+.snipeit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 16px; }
+.snipeit-grid details { margin-inline-start: 20px; }
+.snipeit-add .snipeit-control { flex: 0 1 320px; }
+.snipeit-savebar {
+  position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 20px; padding: 12px 0;
+  border-top: 1px solid var(--ds-border, #dfe1e6); background: var(--ds-surface, #fff);
+}
+.snipeit-savebar .snipeit-status { margin: 0; }
+.snipeit-unsaved { color: var(--ds-text-warning, #a54800); }
+
+.snipeit-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 8px 0; }
+.snipeit-control { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 140px; margin: 8px 0; }
+.snipeit-row .snipeit-control { margin: 0; }
+.snipeit-control .text, .snipeit-control .select, .snipeit-control .textarea, .snipeit-panel input.text {
+  box-sizing: border-box; width: 100%; max-width: 500px; height: auto; min-height: 32px; padding: 4px 8px; font: inherit; font-weight: normal;
+  color: var(--ds-text, #172b4d); background: var(--ds-background-input, #fff);
+  border: 1px solid var(--ds-border-input, #8590a2); border-radius: 3px;
+}
+/* Jira's own form rules cap these at 250px. */
+.snipeit-picker .snipeit-control .text.text, .snipeit-picker .snipeit-control .select.select, .snipeit-filters .snipeit-control .text { max-width: none; }
+.snipeit-picker .snipeit-control:has(> .select), .snipeit-filters .snipeit-control:has(> .select) { flex: 0 1 150px; }
+.snipeit-check { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.snipeit-check input { margin: 0; }
+
+.snipeit-picker { max-width: 500px; }
+.snipeit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.snipeit-chip {
+  display: inline-flex; align-items: center; padding-inline-start: 8px; border-radius: 3px;
+  background: var(--ds-background-neutral, #ebecf0); overflow-wrap: anywhere;
+}
+.snipeit-chip button { min-width: 24px; min-height: 24px; border: 0; border-radius: 3px; background: none; color: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.snipeit-chip button:hover { color: var(--ds-text-danger, #ae2a19); background: var(--ds-background-danger, #ffeceb); }
+.snipeit-results { max-height: 260px; overflow: auto; border: 1px solid var(--ds-border, #dfe1e6); border-radius: 3px; }
+.snipeit-results > div:last-child > * { margin: 8px; }
+.snipeit-option {
+  position: relative; display: block; width: 100%; padding: 6px 30px 6px 10px; border: 0; background: none; color: inherit;
+  font: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere;
+}
+.snipeit-option:hover, .snipeit-option:focus { background: var(--ds-background-neutral-hovered, #ebecf0); }
+.snipeit-option small { display: block; color: var(--ds-text-subtle, #44546f); }
+.snipeit-option[aria-pressed=true] { color: var(--ds-text-selected, #0c66e4); background: var(--ds-background-selected, #e9f2ff); }
+.snipeit-option[aria-pressed=true]::after { content: '✓'; position: absolute; inset-block-start: 6px; inset-inline-end: 10px; }
+
+.snipeit-section { margin: 4px 0 16px; }
+.snipeit-section h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.snipeit-section h4 { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--ds-text-subtle, #44546f); }
+/* Jira hides the arrow of <summary>. */
+.snipeit-page summary { display: list-item; cursor: pointer; }
+.snipeit-asset { padding: 8px 0; border-bottom: 1px solid var(--ds-border, #dfe1e6); }
+.snipeit-asset:last-child { border-bottom: 0; }
+.snipeit-asset-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.snipeit-asset .aui-button-link, .snipeit-table .aui-button-link, .snipeit-footer .aui-button-link { height: auto; padding: 0; white-space: normal; text-align: start; overflow-wrap: anywhere; }
+.snipeit-facts { font-size: 12px; color: var(--ds-text-subtle, #44546f); overflow-wrap: anywhere; }
+.snipeit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; font-size: 12px; }
+.snipeit-actions .aui-button { font-size: 12px; }
+.snipeit-table td { vertical-align: middle; }
+.snipeit-muted, .snipeit-status { margin: 4px 0; color: var(--ds-text-subtle, #44546f); }
+.snipeit-linked { color: var(--ds-text-success, #216e4e); }
+.snipeit-linked::before { content: '✓ '; }
+.snipeit-status.snipeit-error { padding: 6px 8px; border-radius: 3px; color: var(--ds-text-danger, #ae2a19); background: var(--ds-background-danger, #ffeceb); }
+.snipeit-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+
+.snipeit-dialog {
+  box-sizing: border-box; width: min(720px, 92vw); max-height: 88vh; padding: 20px; border: 0; border-radius: 4px;
+  color: var(--ds-text, #172b4d); background: var(--ds-surface-overlay, #fff); box-shadow: 0 8px 24px rgba(9, 30, 66, .3);
+}
+.snipeit-dialog[open] { display: flex; flex-direction: column; }
+.snipeit-dialog.snipeit-confirm { width: min(440px, 92vw); }
+.snipeit-dialog::backdrop { background: rgba(9, 30, 66, .5); }
+.snipeit-dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.snipeit-close { width: 32px; height: 32px; border: 0; border-radius: 3px; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.snipeit-close:hover { background: var(--ds-background-neutral-hovered, #ebecf0); }
+/* A steady height, so switching tabs does not move the dialog. The message below stays in view. */
+.snipeit-dialog-content { flex: 1 1 auto; height: 520px; min-height: 0; padding: 0 2px; overflow: auto; }
+.snipeit-dialog .snipeit-tabs { position: sticky; top: 0; z-index: 1; background: var(--ds-surface-overlay, #fff); }
+.snipeit-summary { align-items: center; }
+.snipeit-summary a { margin-inline-start: auto; }
+.snipeit-dialog fieldset { margin: 8px 0; padding: 0; border: 0; }
+.snipeit-fields th { width: 35%; text-align: start; }
+.snipeit-fields td { white-space: pre-wrap; overflow-wrap: anywhere; }

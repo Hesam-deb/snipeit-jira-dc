@@ -1,0 +1,1 @@
+<div class="snipeit-panel" data-issue-key="$issue.key">$i18n.getText("snipeit.panel.loading")</div>
