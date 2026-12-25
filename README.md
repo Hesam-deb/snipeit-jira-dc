@@ -10,7 +10,7 @@ happened to it before. Snipe-IT stays the system of record. The plugin reads it 
 - **Jira Data Center 11.3** (Java 21). Jira Service Management is optional. Jira Cloud is not supported.
 - **Snipe-IT** 8.7.2 or 8.8.7, which this release was tested with, and an API token for it.
 
-A normal Snipe-IT is enough. A [customized Snipe-IT](https://github.com/Hesam-deb/snipe-it-custom-changes), an unofficial
+A normal Snipe-IT is enough. A [customized Snipe-IT](https://github.com/Hesam-deb/snipe-it-hesam), an unofficial
 version, adds more. The plugin notices which one it is connected to and shows only what works with it:
 
 | From a Jira issue | Normal Snipe-IT | Customized Snipe-IT |

@@ -3,7 +3,7 @@
   'use strict';
 
   const {el, request, status, button, labelled, select, capitalize, tabs, optionPicker, ready, TYPES} = SnipeIT;
-  const CUSTOMIZED = 'https://github.com/Hesam-deb/snipe-it-custom-changes';
+  const CUSTOMIZED = 'https://github.com/Hesam-deb/snipe-it-hesam';
   let unsaved = () => false;
 
   function checkbox(label, checked) {
